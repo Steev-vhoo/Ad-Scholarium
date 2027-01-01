@@ -1,0 +1,54 @@
+{
+  "name": "adscholarium",
+  "version": "1.0.0",
+  "description": "The Ad Scholarium website and its content management system",
+  "type": "module",
+  "scripts": {
+    "build": "next build",
+    "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
+    "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
+    "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
+    "lint": "cross-env NODE_OPTIONS=--no-deprecation eslint .",
+    "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
+    "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
+    "test": "next build && playwright test --trace off",
+    "build:release": "payload migrate && next build",
+    "seed": "payload run scripts/seed.ts",
+    "migrate": "payload migrate",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@payloadcms/db-postgres": "3.97.0",
+    "@payloadcms/next": "3.97.0",
+    "@payloadcms/richtext-lexical": "3.97.0",
+    "@payloadcms/storage-s3": "^3.97.0",
+    "@payloadcms/ui": "3.97.0",
+    "cross-env": "^7.0.3",
+    "dotenv": "16.4.7",
+    "graphql": "^16.8.1",
+    "next": "16.4.6",
+    "payload": "3.97.0",
+    "payload-totp": "^3.0.10",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.19.9",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "eslint": "^9.16.0",
+    "eslint-config-next": "16.4.6",
+    "prettier": "^3.4.2",
+    "tsx": "4.23.15",
+    "typescript": "5.7.3"
+  },
+  "engines": {
+    "node": "^22 || ^24"
+  },
+  "private": true,
+  "overrides": {
+    "happy-dom": "^21.0.4"
+  }
+}
