@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { SubmitForm } from '@/components/forms'
 import { Band, Hold, Split, Top } from '@/components/ui'
 import { currentPrompt, date, page } from '@/lib/data'
+import { canUploadWork } from '@/lib/storage'
 import { CHARLEY } from '@/components/nav'
 
 export const metadata = { title: 'Submit Your Work', description: 'Send us your response to the current prompt.' }
@@ -14,7 +15,7 @@ export default async function Page() {
       <Band tight>
         {!p ? <Hold>Submissions are closed until the next prompt opens. <Link href={`${CHARLEY}/guidelines`}>Read the guidelines</Link> while you wait.</Hold> : (
           <Split cols="1.5fr 1fr" top>
-            <div className="card"><SubmitForm key={p.id} prompt={p.id} limits={g.limits ?? []} /></div>
+            <div className="card"><SubmitForm key={p.id} prompt={p.id} limits={g.limits ?? []} files={canUploadWork} /></div>
             <div className="stack">
               <h2>Writing to</h2>
               <h3>{p.title}</h3>

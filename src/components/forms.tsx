@@ -105,7 +105,7 @@ export const ContactForm = ({ topic }: { topic?: string }) => (
     <p className="small">We use your details only to answer your message. See our <Privacy />.</p>
   </Form>
 )
-export function SubmitForm({ prompt, limits }: { prompt: number; limits: Limit[] }) {
+export function SubmitForm({ prompt, limits, files }: { prompt: number; limits: Limit[]; files: boolean }) {
   const [cat, setCat] = useState<string>(CATEGORIES[0].value)
   const [text, setText] = useState('')
   const limit = limits.find((l) => l.category === cat)
@@ -124,8 +124,8 @@ export function SubmitForm({ prompt, limits }: { prompt: number; limits: Limit[]
         <legend>Your work</legend>
         <Input name="title" label="Title of work" required />
         <Select name="category" label="Category" options={CATEGORIES} value={cat} onChange={(e) => setCat(e.target.value)} hint={describeLimit(limit)} />
-        <Area name="text" label="Type or paste your work" rows={14} value={text} onChange={(e) => setText(e.target.value)} hint={text ? `${n} ${n === 1 ? counted.slice(0, -1) : counted}` : 'Or upload a file below.'} />
-        <Input name="file" label="Or upload a Word or PDF file" type="file" accept=".pdf,.doc,.docx" hint="Up to 3.5 MB." />
+        <Area name="text" label="Type or paste your work" rows={14} value={text} onChange={(e) => setText(e.target.value)} hint={text ? `${n} ${n === 1 ? counted.slice(0, -1) : counted}` : files && 'Or upload a file below.'} />
+        {files && <Input name="file" label="Or upload a Word or PDF file" type="file" accept=".pdf,.doc,.docx" hint="Up to 3.5 MB." />}
       </fieldset>
       <fieldset>
         <legend>Declarations</legend>

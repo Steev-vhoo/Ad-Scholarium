@@ -3,6 +3,7 @@ import { fileURLToPath } from 'url'
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { s3Storage } from '@payloadcms/storage-s3'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import { buildConfig } from 'payload'
 import { payloadTotp } from 'payload-totp'
 import sharp from 'sharp'
@@ -12,9 +13,9 @@ import { Enquiries, FormAttempts, Members, NewsletterConsents, Users } from './c
 import { Prompts, PublishedWorks, SubmissionFiles, Submissions } from './collections/writing'
 import { globals } from './globals'
 import { brevoAdapter, siteUrl } from './lib/brevo'
+import { blobToken, privateBucket, publicBucket } from './lib/storage'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
-const s3 = process.env.S3_BUCKET_PUBLIC && process.env.S3_BUCKET_PRIVATE
 const s3Config = {
   endpoint: process.env.S3_ENDPOINT,
   region: process.env.S3_REGION || 'auto',
@@ -43,9 +44,11 @@ export default buildConfig({
   upload: { limits: { fileSize: 4_000_000 }, abortOnLimit: true },
   sharp,
   plugins: [
-    // Two separate buckets: nothing a contributor sends ever sits beside public images.
-    s3Storage({ enabled: !!s3, bucket: process.env.S3_BUCKET_PUBLIC || '', collections: { media: true }, config: s3Config }),
-    s3Storage({ enabled: !!s3, bucket: process.env.S3_BUCKET_PRIVATE || '', collections: { 'submission-files': true }, config: s3Config }),
+    // Kept apart on purpose: nothing a contributor sends ever sits beside public images.
+    // alwaysInsertFields keeps the database the same whether or not storage is connected.
+    ...(publicBucket ? [] : [vercelBlobStorage({ token: blobToken, alwaysInsertFields: true, collections: { media: true } })]),
+    s3Storage({ enabled: !!publicBucket, alwaysInsertFields: !!publicBucket, bucket: publicBucket || '', collections: { media: true }, config: s3Config }),
+    s3Storage({ enabled: !!privateBucket, alwaysInsertFields: true, bucket: privateBucket || '', collections: { 'submission-files': true }, config: s3Config }),
     // Must stay last: it wraps the access rules of everything above.
     payloadTotp({ collection: 'users', forceSetup: true, disabled: process.env.DISABLE_TWO_STEP === 'true' && process.env.NODE_ENV !== 'production', canAdministrate: ({ user }) => hasRole(user as never), totp: { issuer: 'Ad Scholarium' }, forceWhiteBackgroundOnQrCode: true }),
   ],

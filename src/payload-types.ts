@@ -243,6 +243,8 @@ export interface Media {
   alt: string;
   credit?: string | null;
   permission: boolean;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -537,6 +539,8 @@ export interface Submission {
  */
 export interface SubmissionFile {
   id: number;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -1165,6 +1169,8 @@ export interface PublishedWorksSelect<T extends boolean = true> {
  * via the `definition` "submission-files_select".
  */
 export interface SubmissionFilesSelect<T extends boolean = true> {
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -1304,6 +1310,8 @@ export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   credit?: T;
   permission?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

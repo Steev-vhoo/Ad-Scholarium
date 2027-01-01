@@ -8,6 +8,7 @@ import { CATEGORIES, checkLength } from './categories'
 import { currentPrompt, db, page } from './data'
 import { mail } from './emails'
 import { NEWSLETTER_WORDING, type FormState } from './forms'
+import { canUploadWork } from './storage'
 
 const str = (f: FormData, k: string, max = 200) => String(f.get(k) ?? '').trim().slice(0, max)
 const ticked = (f: FormData, k: string) => f.get(k) === 'on'
@@ -148,8 +149,9 @@ export async function submitWork(_: FormState, f: FormData): Promise<FormState> 
   if (!isEmail(d.email)) errors.email = EMAIL_ERR
   if (!d.title) errors.title = 'Enter a title. "Untitled" is fine.'
   if (!category) errors.category = 'Choose a category.'
-  if (!text && !file) errors.text = 'Type or paste your work, or upload a file below.'
+  if (!text && !file) errors.text = canUploadWork ? 'Type or paste your work, or upload a file below.' : 'Type or paste your work.'
   if (text && file) errors.file = 'Send your work one way only: clear the text box or remove the file.'
+  if (file && !canUploadWork) errors.text = 'File uploads are not available yet. Please paste your work here.'
   if (text.length > 40_000) errors.text = 'This is too long for the form.'
   if (file && file.size > MAX_FILE) errors.file = 'The file is too big. The limit is 3.5 MB.'
   if (!ticked(f, 'adult')) errors.adult = ADULT_ERR

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { CATEGORIES, categoryLabel, describeLimit } from '@/lib/categories'
 import { currentBook, date, dateTime, list, month, page, pastEvents, pastPrompts, upcomingEvents } from '@/lib/data'
+import { canUploadWork } from '@/lib/storage'
 import type { Event } from '@/payload-types'
 import { NewsForm } from './forms'
 import { CHARLEY } from './nav'
@@ -240,7 +241,7 @@ export async function Guidelines({ full, id }: P) {
       <div className="rows">
         <div><h3>Who can submit</h3><p>Any adult aged 18 or over. You do not need to be a Scholarian.{g.onePerPrompt && ' Send one submission for each prompt.'}</p></div>
         <div><h3>Length</h3><div>{CATEGORIES.map((c) => <p key={c.value}>{c.label}: {describeLimit(g.limits?.find((l) => l.category === c.value)).replace(/^./, (x) => x.toLowerCase())}</p>)}</div></div>
-        <div><h3>Format</h3><p>Type your work into the form, or upload a Word or PDF file.</p></div>
+        <div><h3>Format</h3><p>{canUploadWork ? 'Type your work into the form, or upload a Word or PDF file.' : 'Type or paste your work into the form.'}</p></div>
         {g.aiGuidance && <div><h3>Originality and AI tools</h3><p className="pre">{g.aiGuidance}</p></div>}
         <div><h3>How we decide</h3><p>The editorial team reads every submission before anything is published. Accepted work joins the Community Gallery, and some is chosen for Featured Works. Not every submission is published.</p></div>
         {g.rights && <div><h3>Your rights</h3><p className="pre">{g.rights}</p></div>}
